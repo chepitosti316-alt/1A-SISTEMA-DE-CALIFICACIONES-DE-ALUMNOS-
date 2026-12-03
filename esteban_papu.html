@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#762c43">
+
+  <title>Control de Maestro</title>
+
+  <style>
+    
+    :root {
+      --vino: #762c43;
+      --vino-oscuro: #501b2d;
+      --rosa: #f8eaf0;
+      --fondo: #f5f6fa;
+      --blanco: #ffffff;
+      --texto: #30313b;
+      --gris: #777b89;
+      --borde: #e9e9ef;
+      --sombra: 0 8px 25px rgba(55, 30, 43, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    
+    header {
+      background: linear-gradient(135deg, var(--vino), var(--vino-oscuro));
+      color: white;
+      box-shadow: 0 5px 20px rgba(80, 27, 45, 0.2);
+    }
+
+    .encabezado {
+      max-width: 1200px;
+      margin: auto;
+      padding: 25px 30px 20px;
+    }
+
+    .encabezado h1 {
+      font-size: clamp(23px, 4vw, 32px);
+      font-weight: 750;
+      letter-spacing: -0.5px;
+      margin-bottom: 7px;
+    }
+
+    .encabezado span {
+      font-size: 14px;
+      color: #f2dfe6;
+    }
+
+    
+    .menu-superior {
+      display: flex;
+      gap: 8px;
+      padding: 0 30px 15px;
+      max-width: 1200px;
+      margin: auto;
+      overflow-x: auto;
+    }
+
+    .menu-superior a {
+      color: #f7e9ee;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: 0.25s;
+    }
+
+    .menu-superior a:hover,
+    .menu-superior a.activo {
+      background: rgba(255, 255, 255, 0.17);
+      color: white;
+    }
+
+    
+    main {
+      max-width: 1200px;
+      margin: 35px auto;
+      padding: 0 25px;
+    }
+
+    #titulo-pagina {
+      font-size: 28px;
+      font-weight: 750;
+      margin-bottom: 9px;
+      color: #332631;
+    }
+
+    .subtitulo {
+      color: var(--gris);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    
+    .mensaje {
+      display: none;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      background: #fff4e5;
+      color: #885c19;
+      border: 1px solid #f2dfbb;
+      border-radius: 12px;
+    }
+
+    .mensaje:not(:empty) {
+      display: block;
+    }
+
+    
+    #contenido {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    #contenido > * {
+      min-width: 0;
+    }
+
+    .tarjeta,
+    .card,
+    #contenido .panel {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--sombra);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .tarjeta:hover,
+    .card:hover,
+    #contenido .panel:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(55, 30, 43, 0.12);
+    }
+
+    #contenido h3 {
+      color: var(--vino);
+      margin-bottom: 13px;
+      font-size: 19px;
+    }
+
+    #contenido p {
+      line-height: 1.7;
+    }
+
+    
+    button,
+    .boton {
+      background: var(--vino);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    button:hover,
+    .boton:hover {
+      background: var(--vino-oscuro);
+      transform: translateY(-1px);
+    }
+
+    
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 7px 0 16px;
+      border: 1px solid #dedee7;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--texto);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--vino);
+      box-shadow: 0 0 0 3px rgba(118, 44, 67, 0.1);
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+   
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--rosa);
+      color: var(--vino-oscuro);
+      text-align: left;
+      font-weight: 700;
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    tr:hover td {
+      background: #fcf8fa;
+    }
+
+    
+    .menu-inferior {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 15px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--borde);
+      box-shadow: 0 -5px 25px rgba(30, 20, 30, 0.06);
+    }
+
+    .menu-inferior a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 75px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #77717a;
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .menu-inferior .icono {
+      font-size: 22px;
+    }
+
+    .menu-inferior a:hover,
+    .menu-inferior a.activo {
+      background: var(--rosa);
+      color: var(--vino);
+    }
+
+   
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      color: #89838c;
+      font-size: 12px;
+    }
+
+    
+    @media (max-width: 650px) {
+      body {
+        padding-bottom: 82px;
+      }
+
+      .encabezado {
+        padding: 20px 18px;
+      }
+
+      .menu-superior {
+        padding: 0 12px 13px;
+      }
+
+      .menu-superior a {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      main {
+        margin: 25px auto;
+        padding: 0 16px;
+      }
+
+      #titulo-pagina {
+        font-size: 24px;
+      }
+
+      #contenido {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .tarjeta,
+      .card,
+      #contenido .panel {
+        padding: 19px;
+      }
+
+      .menu-inferior {
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 2px;
+        padding: 8px 5px;
+      }
+
+      .menu-inferior a {
+        flex: 1 0 61px;
+        min-width: 61px;
+        padding: 7px 3px;
+        font-size: 10px;
+      }
+
+      .menu-inferior .icono {
+        font-size: 20px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+  </style>
+
+  <script src="app.js" defer></script>
+</head>
+
+<body data-page="index">
+
+  <header>
+    <div class="encabezado">
+      <h1>🎓 Control de Maestro</h1>
+      <span>Sistema de gestión escolar</span>
+    </div>
+
+    <nav class="menu-superior">
+      <a href="index.html" data-link>Inicio</a>
+      <a href="perfil.html" data-link>Mi perfil</a>
+      <a href="grupos.html" data-link>Grupos</a>
+      <a href="materias.html" data-link>Materias</a>
+      <a href="configuracion.html" data-link>Configuración</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 id="titulo-pagina">Panel principal</h2>
+
+    <p id="descripcion-pagina" class="subtitulo">
+      Bienvenido al sistema de control docente.
+    </p>
+
+    <div id="mensaje" class="mensaje"
+         role="status" aria-live="polite"></div>
+
+    <section id="contenido"></section>
+  </main>
+
+  <nav class="menu-inferior">
+    <a href="index.html" data-link>
+      <span class="icono">🏠</span>Inicio
+    </a>
+
+    <a href="alumnos.html" data-link>
+      <span class="icono">👥</span>Alumnos
+    </a>
+
+    <a href="grupos.html" data-link>
+      <span class="icono">🏫</span>Grupos
+    </a>
+
+    <a href="asistencia.html" data-link>
+      <span class="icono">📅</span>Asistencia
+    </a>
+
+    <a href="calificaciones.html" data-link>
+      <span class="icono">📝</span>Notas
+    </a>
+
+    <a href="reportes.html" data-link>
+      <span class="icono">📊</span>Reportes
+    </a>
+  </nav>
+
+  <footer>
+   
+  </footer>
+
+  <script>
+    
+    document.querySelectorAll('[data-link]').forEach(enlace => {
+      const destino = enlace.getAttribute('href');
+
+      if (
+        destino &&
+        destino.toLowerCase() ===
+        location.pathname.split('/').pop().toLowerCase()
+      ) {
+        enlace.classList.add('activo');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+         
+        enlace.setAttribute('aria-current', 'page');
+      }
+    });
+  </script>
+
+</body>
+</html>
