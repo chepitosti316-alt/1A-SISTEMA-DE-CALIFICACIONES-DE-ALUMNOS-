@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de Conducta BETR</title>
+
+<style>
+
+* { box-sizing: border-box; }
+:root { --color-grupo: #6D1F38; --fondo: #f4f6fb; --tinta: #20283a; }
+body {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #4b1529 0%, #762640 48%, #a54a60 100%);
+    margin: 0; padding: 28px; color: var(--tinta); min-height: 100vh;
+}
+.contenedor {
+    max-width: 1400px; margin: auto; background: #fff; padding: 30px;
+    border-radius: 22px; box-shadow: 0 24px 70px #18061040;
+}
+.cabecera {
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    padding: 4px 0 22px; border-bottom:1px solid #edf0f5; margin-bottom:22px;
+}
+.marca { display:flex; align-items:center; gap:14px; }
+.marca-icono {
+    width:54px; height:54px; display:grid; place-items:center; border-radius:16px;
+    background:#f7e9ee; font-size:27px;
+}
+h1 { margin:0; text-align:left; color:#351321; font-size:clamp(24px, 3vw, 34px); letter-spacing:-.7px; }
+.subtitulo { color:#748094; margin:7px 0 0; }
+h2 { color:#351321; }
+button {
+    cursor:pointer; border:0; border-radius:10px; padding:11px 15px;
+    font-weight:700; font-size:14px; transition:transform .16s, box-shadow .16s, background .16s;
+}
+button:hover { transform:translateY(-1px); box-shadow:0 5px 14px #18203318; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
+    outline:3px solid #e8a6b9; outline-offset:2px;
+}
+.panel, .selector-grupos, .configuracion { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; }
+.btn-principal { background:#6D1F38; color:white; }
+.btn-principal:hover { background:#52162b; }
+.btn-secundario { background:#f1e8ec; color:#5d1a32; }
+.btn-secundario:hover { background:#ead7df; }
+.boton-asistencias { background:#176b58; color:white; }
+.boton-asistencias:hover { background:#105442; }
+.boton-ayuda { background:#e9eef8; color:#30466c; }
+.boton-ayuda:hover { background:#dce5f5; }
+.boton-grupo {
+    color:white; border:3px solid transparent; min-width:110px; flex:1;
+    font-size:14px; padding:13px 16px; border-radius:12px;
+}
+.boton-grupo.activo { border-color:#fff; box-shadow:0 0 0 3px #351321, 0 6px 14px #0002; }
+.configuracion { padding:14px; background:#f8f9fc; border:1px solid #edf0f5; border-radius:14px; }
+#tituloGrupo { margin:24px 0 12px; font-size:23px; }
+.resumen {
+    display:flex; align-items:center; background:#f6f1f3; border-left:5px solid var(--color-grupo);
+    padding:16px 18px; border-radius:12px; margin-bottom:20px; line-height:1.8;
+    color:#4a2b37; font-weight:600;
+}
+.tabla-contenedor { overflow-x:auto; border:1px solid #e8ebf2; border-radius:14px; }
+table { width:100%; border-collapse:collapse; min-width:720px; background:white; }
+th, td { padding:14px 15px; border-bottom:1px solid #edf0f5; text-align:left; }
+th { background:#f7f3f5; color:#542039; font-size:12px; text-transform:uppercase; letter-spacing:.6px; }
+tbody tr:hover { background:#fcf8fa; }
+tbody tr:last-child td { border-bottom:0; }
+select, textarea, input[type="date"] {
+    width:100%; padding:11px 12px; border:1px solid #d8deea; border-radius:9px;
+    font:inherit; background:white; color:#263445;
+}
+textarea { min-height:44px; resize:vertical; }
+.buena { background:#e1f6e9; color:#176b35; border-color:#b9e8ca; }
+.mala { background:#ffe7e7; color:#a51d1d; border-color:#ffcaca; }
+.sin-registro { background:#f0f2f5; color:#444; }
+.acciones-alumno { display:flex; gap:7px; }
+.nota { color:#788398; font-size:13px; margin-top:18px; }
+.pie-nota { border-top:1px solid #edf0f5; padding-top:14px; }
+.ayuda-fondo {
+    display:none; position:fixed; inset:0; z-index:1000; background:#111827a8;
+    padding:18px; overflow-y:auto; backdrop-filter:blur(4px);
+}
+.ayuda-fondo.visible { display:flex; align-items:center; justify-content:center; }
+.ayuda-ventana {
+    width:min(680px,100%); max-height:90vh; overflow-y:auto; background:white;
+    border-radius:20px; padding:26px; box-shadow:0 25px 80px #0004;
+}
+.ayuda-ventana h2 { margin-top:0; color:#6D1F38; }
+.ayuda-ventana li { margin:10px 0; line-height:1.55; }
+.ayuda-cabecera { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.ayuda-cerrar { background:#f0f2f6; color:#263445; font-size:18px; }
+.asistencias-panel {
+    display:none; margin:22px 0; padding:22px; border:1px solid #d8ebe5;
+    background:#f7fcfa; border-radius:18px;
+}
+.asistencias-panel.visible { display:block; }
+.asistencias-top { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.asistencias-top h2 { margin:0 0 5px; }
+.asistencias-controles { display:flex; align-items:end; gap:12px; flex-wrap:wrap; margin:18px 0; }
+.campo-fecha { min-width:190px; }
+.campo-fecha label { display:block; font-size:13px; font-weight:700; margin-bottom:7px; color:#526174; }
+.resumen-asistencia { display:grid; grid-template-columns:repeat(4,minmax(110px,1fr)); gap:12px; margin:16px 0; }
+.tarjeta-metrica { background:white; border:1px solid #e2eee9; border-radius:12px; padding:14px; }
+.tarjeta-metrica span { display:block; color:#68788b; font-size:12px; margin-bottom:6px; }
+.tarjeta-metrica strong { font-size:23px; color:#176b58; }
+.estado-asistencia { min-width:145px; }
+@media (max-width:700px) {
+    body { padding:10px; }
+    .contenedor { padding:16px; border-radius:16px; }
+    .cabecera { align-items:flex-start; }
+    .marca { align-items:flex-start; }
+    .marca-icono { width:44px; height:44px; flex-shrink:0; }
+    .panel button { flex:1; }
+    .resumen-asistencia { grid-template-columns:repeat(2,minmax(100px,1fr)); }
+    .asistencias-panel { padding:14px; }
+}
+
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<header class="cabecera">
+    <div class="marca">
+        <div class="marca-icono" aria-hidden="true">📋</div>
+        <div>
+            <h1>Control de Conducta BETR</h1>
+            <p class="subtitulo">Panel de gestión escolar · Grupos, conducta y asistencia</p>
+        </div>
+    </div>
+</header>
+
+<div class="panel">
+    <button class="btn-principal" onclick="agregarGrupo()">➕ Nuevo grupo</button>
+    <button class="btn-principal" onclick="agregarAlumno()">➕ Nuevo alumno</button>
+    <button onclick="location.href='asistencias_escolares (1).html'">
+            Control de asistencias
+        </button>
+    <button class="boton-ayuda" onclick="abrirAyuda()" aria-haspopup="dialog" aria-controls="ventanaAyuda">❔ Ayuda</button>
+</div>
+
+<section class="asistencias-panel" id="panelAsistencias" aria-labelledby="tituloAsistencias">
+    <div class="asistencias-top">
+        <div>
+            <h2 id="tituloAsistencias">✓ Registro de asistencias</h2>
+            <p class="subtitulo">Marca la asistencia de cada alumno para la fecha seleccionada.</p>
+        </div>
+        <button class="btn-secundario" onclick="alternarAsistencias()">Cerrar asistencias ✕</button>
+    </div>
+    <div class="asistencias-controles">
+        <div class="campo-fecha">
+            <label for="fechaAsistencia">Fecha de registro</label>
+            <input type="date" id="fechaAsistencia" onchange="mostrarAsistencias()">
+        </div>
+        <button class="boton-asistencias" onclick="marcarTodos('Presente')">Todos presentes</button>
+        <button class="btn-secundario" onclick="marcarTodos('Sin registrar')">Limpiar registro</button>
+    </div>
+    <div class="resumen-asistencia" id="resumenAsistencia"></div>
+    <div class="tabla-contenedor">
+        <table>
+            <thead><tr><th>No.</th><th>Nombre del alumno</th><th>Estado de asistencia</th></tr></thead>
+            <tbody id="listaAsistencias"></tbody>
+        </table>
+    </div>
+    <p class="nota">Los registros de asistencia se guardan en este navegador y por grupo y fecha.</p>
+</section>
+
+<div class="selector-grupos" id="selectorGrupos"></div>
+
+<div class="configuracion">
+    <button class="btn-principal" onclick="editarGrupo()">✏️ Editar nombre y color</button>
+    <button class="btn-secundario" onclick="editarListaAlumnos()">👥 Editar alumnos</button>
+    <button class="btn-secundario" onclick="eliminarGrupo()">🗑️ Eliminar grupo</button>
+</div>
+
+<h2 id="tituloGrupo"></h2>
+<div class="resumen" id="resumen"></div>
+
+<div class="tabla-contenedor">
+<table>
+<thead>
+<tr>
+    <th>No.</th>
+    <th>Nombre del alumno</th>
+    <th>Conducta</th>
+    <th>Comentario</th>
+    <th>Acciones</th>
+</tr>
+</thead>
+<tbody id="listaAlumnos"></tbody>
+</table>
+</div>
+
+<p class="nota pie-nota">💾 Los cambios se guardan automáticamente en este navegador.</p>
+</div>
+
+<div class="ayuda-fondo" id="ventanaAyuda" role="dialog" aria-modal="true" aria-labelledby="tituloAyuda" onclick="cerrarAyudaSiFondo(event)">
+    <section class="ayuda-ventana">
+        <div class="ayuda-cabecera">
+            <h2 id="tituloAyuda">❔ Ayuda del programa</h2>
+            <button class="ayuda-cerrar" onclick="cerrarAyuda()" aria-label="Cerrar ayuda">✖</button>
+        </div>
+        <p>Guía rápida para realizar las tareas más comunes en el Control de Conducta Escolar.</p>
+        <ol>
+            <li><strong>Crear un grupo:</strong> pulsa <em>Nuevo grupo</em>, escribe el nombre y elige un color hexadecimal, por ejemplo <code>#2457a7</code>.</li>
+            <li><strong>Agregar un alumno:</strong> selecciona el grupo correcto y pulsa <em>Nuevo alumno</em>. Escribe su nombre.</li>
+            <li><strong>Registrar conducta:</strong> en la tabla, abre la lista de la columna <em>Conducta</em> y elige Buena, Mala o Sin registrar.</li>
+            <li><strong>Agregar comentarios:</strong> escribe una observación en el campo de comentario del alumno. Se guarda automáticamente.</li>
+            <li><strong>Editar un alumno:</strong> pulsa el botón ✏️ de su fila para cambiar su nombre. También puedes usar <em>Editar alumnos</em> para elegirlo por número.</li>
+            <li><strong>Eliminar un alumno:</strong> pulsa 🗑️ en su fila y confirma solo si estás seguro.</li>
+            <li><strong>Cambiar nombre o color del grupo:</strong> selecciona el grupo y pulsa <em>Editar nombre y color</em>.</li>
+            <li><strong>Eliminar un grupo:</strong> selecciónalo y pulsa <em>Eliminar grupo</em>. Esta acción elimina también sus alumnos y registros.</li>
+            <li><strong>Entender el resumen:</strong> muestra cuántos alumnos hay, cuántos tienen conducta Buena o Mala y cuántos siguen Sin registrar.</li>
+            <li><strong>Guardar los datos:</strong> el programa los guarda en el almacenamiento local de este navegador. No borres los datos del navegador si necesitas conservarlos; considera hacer una copia de seguridad antes de cambiar de equipo.</li>
+        </ol>
+        <p class="nota"><strong>Importante:</strong> esta versión no envía correos ni sincroniza los registros con otros dispositivos.</p>
+        <div style="text-align:right; margin-top:18px">
+            <button class="btn-principal" onclick="cerrarAyuda()">Entendido</button>
+        </div>
+    </section>
+</div>
+
+<script>
+const CLAVE = "conductaEscolarCompleta";
+
+
+const CLAVE_ASISTENCIAS = "asistenciaEscolarRegistros";
+let registrosAsistencia = {};
+function fechaLocalISO() {
+    const ahora = new Date();
+    const local = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 10);
+}
+function claveRegistroAsistencia() {
+    return grupoActual + "|" + document.getElementById("fechaAsistencia").value;
+}
+function cargarAsistencias() {
+    try {
+        registrosAsistencia = JSON.parse(localStorage.getItem(CLAVE_ASISTENCIAS) || "{}");
+        if (!registrosAsistencia || typeof registrosAsistencia !== "object") registrosAsistencia = {};
+    } catch (e) { registrosAsistencia = {}; }
+}
+function guardarAsistencias() {
+    try { localStorage.setItem(CLAVE_ASISTENCIAS, JSON.stringify(registrosAsistencia)); }
+    catch (e) { alert("No se pudieron guardar las asistencias en este navegador."); }
+}
+function alternarAsistencias() {
+    const panel = document.getElementById("panelAsistencias");
+    const visible = panel.classList.toggle("visible");
+    document.getElementById("botonAsistencias").setAttribute("aria-expanded", String(visible));
+    document.getElementById("botonAsistencias").textContent = visible ? "✓ Asistencias abiertas" : "✓ Abrir asistencias";
+    if (visible) {
+        if (!document.getElementById("fechaAsistencia").value) document.getElementById("fechaAsistencia").value = fechaLocalISO();
+        mostrarAsistencias();
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+function mostrarAsistencias() {
+    const g = actual();
+    if (!g) return;
+    const fecha = document.getElementById("fechaAsistencia").value || fechaLocalISO();
+    const clave = g.id + "|" + fecha;
+    const registro = registrosAsistencia[clave] || {};
+    const tbody = document.getElementById("listaAsistencias");
+    tbody.replaceChildren();
+    const conteo = { "Presente": 0, "Ausente": 0, "Retardo": 0, "Justificado": 0, "Sin registrar": 0 };
+    g.alumnos.forEach((alumno, i) => {
+        const estado = registro[alumno.id] || "Sin registrar";
+        conteo[estado] = (conteo[estado] || 0) + 1;
+        const fila = document.createElement("tr");
+        const numero = document.createElement("td"); numero.textContent = i + 1;
+        const nombre = document.createElement("td"); nombre.textContent = alumno.nombre;
+        const tdEstado = document.createElement("td");
+        const select = document.createElement("select");
+        select.className = "estado-asistencia";
+        ["Sin registrar", "Presente", "Ausente", "Retardo", "Justificado"].forEach(op => {
+            const option = document.createElement("option"); option.value = op; option.textContent = op; select.appendChild(option);
+        });
+        select.value = estado;
+        select.onchange = () => {
+            if (!registrosAsistencia[clave]) registrosAsistencia[clave] = {};
+            registrosAsistencia[clave][alumno.id] = select.value;
+            guardarAsistencias(); mostrarAsistencias();
+        };
+        tdEstado.appendChild(select); fila.append(numero, nombre, tdEstado); tbody.appendChild(fila);
+    });
+    const resumen = document.getElementById("resumenAsistencia");
+    resumen.replaceChildren();
+    [["Alumnos", g.alumnos.length], ["Presentes", conteo.Presente], ["Ausentes", conteo.Ausente], ["Pendientes", conteo["Sin registrar"]]].forEach(([label, valor]) => {
+        const tarjeta = document.createElement("div"); tarjeta.className = "tarjeta-metrica";
+        const etiqueta = document.createElement("span"); etiqueta.textContent = label;
+        const numero = document.createElement("strong"); numero.textContent = valor;
+        tarjeta.append(etiqueta, numero); resumen.appendChild(tarjeta);
+    });
+}
+function marcarTodos(estado) {
+    const g = actual();
+    if (!g) return;
+    const fecha = document.getElementById("fechaAsistencia").value || fechaLocalISO();
+    const clave = g.id + "|" + fecha;
+    if (!registrosAsistencia[clave]) registrosAsistencia[clave] = {};
+    g.alumnos.forEach(alumno => {
+        if (estado === "Sin registrar") delete registrosAsistencia[clave][alumno.id];
+        else registrosAsistencia[clave][alumno.id] = estado;
+    });
+    guardarAsistencias(); mostrarAsistencias();
+}
+
+function abrirAyuda() {
+    const ventana = document.getElementById("ventanaAyuda");
+    ventana.classList.add("visible");
+    const cerrar = ventana.querySelector(".ayuda-cerrar");
+    if (cerrar) cerrar.focus();
+}
+
+function cerrarAyuda() {
+    document.getElementById("ventanaAyuda").classList.remove("visible");
+}
+
+function cerrarAyudaSiFondo(event) {
+    if (event.target.id === "ventanaAyuda") cerrarAyuda();
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") cerrarAyuda();
+});
+
+const colores = [
+    "#2457a7", "#16803c", "#7c3aed", "#c2410c",
+    "#be185d", "#087e8b", "#854d0e", "#475569",
+    "#b91c1c", "#4338ca", "#4d7c0f", "#9333ea"
+];
+
+const nombresIniciales = {
+    A: ["Sofía Hernández","Diego Martínez","Valentina López","Mateo García","Camila Rodríguez","Santiago Pérez","Isabella Sánchez","Sebastián Ramírez","Regina Torres","Leonardo Flores","Ximena Rivera","Daniel Gómez","Renata Díaz","Emiliano Cruz","Mariana Morales"],
+    B: ["Andrés Castillo","Lucía Vargas","Gabriel Ortiz","Fernanda Reyes","Alejandro Mendoza","Natalia Romero","Samuel Navarro","Victoria Aguilar","Nicolás Jiménez","Paula Silva","Adrián Medina","Daniela Rojas","Iván Herrera","Elena Castro","Gael Moreno"],
+    C: ["Emilio Vega","Abril Campos","Joaquín Fuentes","Mía Cabrera","Rodrigo León","Elisa Guerrero","Thiago Delgado","Julia Márquez","Bruno Salazar","Alma Pacheco","Damián Contreras","Clara Valdez","Ángel Ibarra","Sara Benítez","Pablo Acosta"]
+};
+
+function idNuevo() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+
+function crearAlumno(nombre) {
+    return {
+        id: idNuevo(),
+        nombre,
+        conducta: "Sin registrar",
+        comentario: ""
+    };
+}
+
+let grupos = Object.entries(nombresIniciales).map(([letra, nombres], i) => ({
+    id: letra,
+    nombre: "Grupo " + letra,
+    color: colores[i],
+    alumnos: nombres.map(crearAlumno)
+}));
+
+let grupoActual = "A";
+
+function guardar() {
+    try {
+        localStorage.setItem(CLAVE, JSON.stringify({grupos, grupoActual}));
+    } catch(e) {
+        alert("No se pudieron guardar los cambios en el navegador.");
+    }
+}
+
+function cargar() {
+    try {
+        const nuevo = localStorage.getItem(CLAVE);
+        const anterior = localStorage.getItem("conductaEscolar");
+
+        if (nuevo) {
+            const datos = JSON.parse(nuevo);
+            if (Array.isArray(datos.grupos) && datos.grupos.length) {
+                grupos = datos.grupos;
+                grupoActual = datos.grupoActual || grupos[0].id;
+                return;
+            }
+        }
+
+        if (anterior) {
+            const datos = JSON.parse(anterior);
+            grupos.forEach(g => {
+                if (Array.isArray(datos[g.id])) {
+                    g.alumnos.forEach((a, i) => {
+                        const viejo = datos[g.id].find(x => x.id === i);
+                        if (viejo) {
+                            a.conducta = viejo.conducta || "Sin registrar";
+                            a.comentario = viejo.comentario || "";
+                        }
+                    });
+                }
+            });
+        }
+    } catch(e) {
+        console.warn("No fue posible recuperar los datos guardados.");
+    }
+}
+
+function actual() {
+    return grupos.find(g => g.id === grupoActual);
+}
+
+function mostrarTodo() {
+    const g = actual();
+    if (!g) return;
+
+    document.documentElement.style.setProperty("--color-grupo", g.color);
+    document.getElementById("tituloGrupo").textContent = g.nombre;
+
+    const selector = document.getElementById("selectorGrupos");
+    selector.replaceChildren();
+
+    grupos.forEach(grupo => {
+        const b = document.createElement("button");
+        b.className = "boton-grupo" + (grupo.id === grupoActual ? " activo" : "");
+        b.textContent = grupo.nombre;
+        b.style.backgroundColor = grupo.color;
+        b.onclick = () => {
+            grupoActual = grupo.id;
+            guardar();
+            mostrarTodo();
+            if (document.getElementById("panelAsistencias").classList.contains("visible")) mostrarAsistencias();
+        };
+        selector.appendChild(b);
+    });
+
+    const lista = document.getElementById("listaAlumnos");
+    lista.replaceChildren();
+
+    g.alumnos.forEach((a, i) => {
+        const fila = document.createElement("tr");
+
+        const numero = document.createElement("td");
+        numero.textContent = i + 1;
+
+        const nombre = document.createElement("td");
+        nombre.textContent = a.nombre;
+
+        const tdConducta = document.createElement("td");
+        const select = document.createElement("select");
+
+        ["Sin registrar", "Buena", "Mala"].forEach(op => {
+            const opcion = document.createElement("option");
+            opcion.value = op;
+            opcion.textContent = op;
+            select.appendChild(opcion);
+        });
+
+        select.value = a.conducta;
+        pintarConducta(select);
+
+        select.onchange = () => {
+            a.conducta = select.value;
+            guardar();
+            mostrarTodo();
+        };
+        tdConducta.appendChild(select);
+
+        const tdComentario = document.createElement("td");
+        const comentario = document.createElement("textarea");
+        comentario.placeholder = "Escribir comentario...";
+        comentario.value = a.comentario;
+        comentario.oninput = () => {
+            a.comentario = comentario.value;
+            guardar();
+            actualizarResumen();
+        };
+        tdComentario.appendChild(comentario);
+
+        const tdAcciones = document.createElement("td");
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-alumno";
+
+        const editar = document.createElement("button");
+        editar.textContent = "✏️";
+        editar.className = "btn-secundario";
+        editar.title = "Editar alumno";
+        editar.onclick = () => editarAlumno(a.id);
+
+        const borrar = document.createElement("button");
+        borrar.textContent = "🗑️";
+        borrar.className = "btn-secundario";
+        borrar.title = "Eliminar alumno";
+        borrar.onclick = () => {
+            if (!confirm("¿Eliminar a " + a.nombre + "?")) return;
+            g.alumnos = g.alumnos.filter(x => x.id !== a.id);
+            guardar();
+            mostrarTodo();
+        };
+
+        acciones.append(editar, borrar);
+        tdAcciones.appendChild(acciones);
+        fila.append(numero, nombre, tdConducta, tdComentario, tdAcciones);
+        lista.appendChild(fila);
+    });
+
+    actualizarResumen();
+}
+
+function pintarConducta(select) {
+    select.className = select.value === "Buena" ? "buena" :
+        select.value === "Mala" ? "mala" : "sin-registro";
+}
+
+function actualizarResumen() {
+    const alumnos = actual().alumnos;
+    const buenas = alumnos.filter(a => a.conducta === "Buena").length;
+    const malas = alumnos.filter(a => a.conducta === "Mala").length;
+    const pendientes = alumnos.filter(a => a.conducta === "Sin registrar").length;
+
+    document.getElementById("resumen").textContent =
+        "👥 Alumnos: " + alumnos.length +
+        " | 😊 Buena: " + buenas +
+        " | ☹️ Mala: " + malas +
+        " | ⏳ Sin registrar: " + pendientes;
+}
+
+function agregarGrupo() {
+    const nombre = prompt("Nombre del nuevo grupo:");
+    if (!nombre || !nombre.trim()) return;
+
+    if (grupos.some(g => g.nombre.toLowerCase() === nombre.trim().toLowerCase())) {
+        alert("Ya existe un grupo con ese nombre.");
+        return;
+    }
+
+    const color = prompt("Color hexadecimal, por ejemplo #e67e22:", colores[grupos.length % colores.length]);
+    if (color === null) return;
+
+    if (!/^#[0-9a-fA-F]{6}$/.test(color.trim())) {
+        alert("Escribe un color válido, como #2457a7.");
+        return;
+    }
+
+    const g = {
+        id: idNuevo(),
+        nombre: nombre.trim(),
+        color: color.trim(),
+        alumnos: []
+    };
+
+    grupos.push(g);
+    grupoActual = g.id;
+    guardar();
+    mostrarTodo();
+
+    if (confirm("¿Deseas agregar alumnos a este grupo ahora?")) agregarAlumno();
+}
+
+function editarGrupo() {
+    const g = actual();
+    const nombre = prompt("Nombre del grupo:", g.nombre);
+    if (nombre === null || !nombre.trim()) return;
+
+    if (grupos.some(x => x.id !== g.id &&
+        x.nombre.toLowerCase() === nombre.trim().toLowerCase())) {
+        alert("Ese nombre ya está en uso.");
+        return;
+    }
+
+    const color = prompt("Color hexadecimal:", g.color);
+    if (color === null) return;
+
+    if (!/^#[0-9a-fA-F]{6}$/.test(color.trim())) {
+        alert("Color inválido. Ejemplo: #16803c.");
+        return;
+    }
+
+    g.nombre = nombre.trim();
+    g.color = color.trim();
+    guardar();
+    mostrarTodo();
+}
+
+function eliminarGrupo() {
+    const g = actual();
+
+    if (grupos.length <= 1) {
+        alert("Debe quedar al menos un grupo.");
+        return;
+    }
+
+    if (!confirm("¿Eliminar " + g.nombre + " y todos sus registros?")) return;
+
+    grupos = grupos.filter(x => x.id !== g.id);
+    grupoActual = grupos[0].id;
+    guardar();
+    mostrarTodo();
+}
+
+function agregarAlumno() {
+    const nombre = prompt("Nombre del nuevo alumno:");
+    if (!nombre || !nombre.trim()) return;
+
+    actual().alumnos.push(crearAlumno(nombre.trim()));
+    guardar();
+    mostrarTodo();
+}
+
+function editarAlumno(id) {
+    const a = actual().alumnos.find(x => x.id === id);
+    const nombre = prompt("Editar nombre del alumno:", a.nombre);
+    if (nombre === null || !nombre.trim()) return;
+
+    a.nombre = nombre.trim();
+    guardar();
+    mostrarTodo();
+}
+
+function editarListaAlumnos() {
+    const g = actual();
+
+    if (!g.alumnos.length) {
+        alert("No hay alumnos en este grupo. Pulsa Nuevo alumno.");
+        return;
+    }
+
+    const lista = g.alumnos.map((a, i) => (i + 1) + ". " + a.nombre).join("\n");
+    const respuesta = prompt("Escribe el número del alumno que deseas editar:\n\n" + lista);
+
+    if (respuesta === null) return;
+    const i = Number(respuesta) - 1;
+
+    if (!Number.isInteger(i) || i < 0 || i >= g.alumnos.length) {
+        alert("Número inválido.");
+        return;
+    }
+
+    editarAlumno(g.alumnos[i].id);
+}
+
+cargar();
+cargarAsistencias();
+document.getElementById("fechaAsistencia").value = fechaLocalISO();
+mostrarTodo();
+</script>
+</body>
+</html>
