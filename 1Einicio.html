@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BETR | Inicio de sesión</title>
+    <link rel="stylesheet" href="ContraEstilos.css">
+</head>
+<body>
+
+    <main class="contenedor">
+        <header class="encabezado">
+            <div class="logo">B</div>
+            <h1>BETR</h1>
+            <p>Sistema de acceso institucional</p>
+        </header>
+
+        <section id="inicio" class="pantalla activa">
+            <h2>Iniciar sesión</h2>
+            <p class="descripcion">Ingresa tus datos para continuar.</p>
+
+            <form id="formLogin">
+                <label for="usuario">Usuario o correo electrónico</label>
+                <input type="text" id="usuario"
+                       placeholder="Ingresa tu usuario" required>
+
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena"
+                       placeholder="Ingresa tu contraseña" required>
+
+                <button type="submit" class="boton principal">
+                    Iniciar sesión
+                </button>
+            </form>
+
+            <button class="enlace" data-ir="recuperar">
+                ¿No recuerdas tu contraseña?
+            </button>
+
+            <button class="enlace" data-ir="problemas">
+                ¿Hubo un problema con el inicio de sesión?
+            </button>
+
+            <div class="separador">¿No tienes una cuenta?</div>
+
+            <button class="boton secundario" data-ir="registro">
+                Registrarse
+            </button>
+
+            <button class="boton administrador" data-ir="admin">
+                Acceso de administrador
+            </button>
+        </section>
+
+        <section id="registro" class="pantalla">
+            <button class="volver" data-ir="inicio">← Volver</button>
+
+            <h2>Crear una cuenta</h2>
+            <p class="descripcion">Completa tus datos.</p>
+
+            <form id="formRegistro">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre"
+                       placeholder="Tu nombre" required>
+
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo"
+                       placeholder="Tu correo" required>
+
+                <label for="nuevaContrasena">Crear contraseña</label>
+                <input type="password" id="nuevaContrasena"
+                       minlength="8" placeholder="Mínimo 8 caracteres"
+                       required>
+
+                <label for="confirmarContrasena">Confirmar contraseña</label>
+                <input type="password" id="confirmarContrasena"
+                       minlength="8" placeholder="Repite tu contraseña"
+                       required>
+
+                <button class="boton principal" type="submit">
+                    Crear cuenta
+                </button>
+            </form>
+        </section>
+
+        <section id="recuperar" class="pantalla">
+            <button class="volver" data-ir="inicio">← Volver</button>
+
+            <h2>¿No recuerdas tu contraseña?</h2>
+            <p class="descripcion">
+                Ingresa tu correo para continuar con la recuperación.
+            </p>
+
+            <form id="formRecuperar">
+                <label for="correoRecuperacion">Correo electrónico</label>
+                <input type="email" id="correoRecuperacion"
+                       placeholder="Tu correo" required>
+
+                <button class="boton principal" type="submit">
+                    Recuperar contraseña
+                </button>
+            </form>
+        </section>
+
+        <section id="problemas" class="pantalla">
+            <button class="volver" data-ir="inicio">← Volver</button>
+
+            <h2>¿Hubo un problema con el inicio de sesión?</h2>
+
+            <div class="ayuda">
+                <h3>¿Tu contraseña es incorrecta?</h3>
+                <p>Verifica que esté escrita correctamente o utiliza la opción de recuperación.</p>
+
+                <h3>¿No puedes entrar a tu cuenta?</h3>
+                <p>Comprueba tu conexión y que hayas escrito correctamente tu usuario.</p>
+
+                <h3>¿Tu cuenta sigue sin funcionar?</h3>
+                <p>Contacta al administrador de BETR para recibir ayuda.</p>
+            </div>
+
+            <button class="boton principal" data-ir="inicio">
+                Intentar de nuevo
+            </button>
+        </section>
+
+        <section id="admin" class="pantalla">
+            <button class="volver" data-ir="inicio">← Volver</button>
+
+            <h2>Acceso de administrador</h2>
+            <p class="descripcion">
+                Solicita un código temporal de demostración.
+            </p>
+
+            <form id="formSolicitarCodigo">
+                <label for="usuarioAdmin">Usuario administrativo</label>
+                <input type="text" id="usuarioAdmin"
+                       placeholder="Usuario del administrador" required>
+
+                <button class="boton secundario" type="submit">
+                    Solicitar código
+                </button>
+            </form>
+
+            <div id="zonaCodigo" hidden>
+                <p class="aviso">
+                    Código de demostración. No es seguro para uso real.
+                </p>
+                <h3 id="codigoMostrado"></h3>
+            </div>
+
+            <form id="formVerificarCodigo">
+                <label for="codigoIngresado">Código de un solo uso</label>
+                <input type="text" id="codigoIngresado"
+                       inputmode="numeric" maxlength="6"
+                       pattern="[0-9]{6}"
+                       placeholder="Código de 6 dígitos" required>
+
+                <button class="boton principal" type="submit">
+                    Verificar código
+                </button>
+            </form>
+        </section>
+
+        <div id="mensaje" role="status" aria-live="polite"></div>
+
+        <footer>
+            © BETR · Sistema institucional
+        </footer>
+    </main>
+
+    <script src="Contrajs.js"></script>
+</body>
+</html>
