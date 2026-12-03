@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Alumnos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>REGISTRO DE ALUMNOS</h1>
+    <p>Sistema de inscripción de nivel preparatoria</p>
+</header>
+
+<main class="contenedor">
+
+    <section class="formulario">
+        <h2>Datos del alumno</h2>
+
+        <form id="formularioAlumnos">
+
+            <div class="campo">
+                <label>Nombre:</label>
+                <input type="text" id="nombre" required>
+            </div>
+
+            <div class="campo">
+                <label>Apellido paterno:</label>
+                <input type="text" id="paterno" required>
+            </div>
+
+            <div class="campo">
+                <label>Apellido materno:</label>
+                <input type="text" id="materno" required>
+            </div>
+
+            <div class="campo">
+                <label>Género:</label>
+                <select id="genero" required>
+                    <option value="">Seleccionar</option>
+                    <option value="Hombre">Hombre</option>
+                    <option value="Mujer">Mujer</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>CURP:</label>
+                <input type="text" id="curp"
+                       minlength="18" maxlength="18"
+                       placeholder="18 caracteres" required>
+            </div>
+
+            <div class="campo">
+                <label>Semestre al que ingresará:</label>
+                <select id="semestre" required>
+                    <option value="">Seleccionar</option>
+                    <option value="1">1.er semestre</option>
+                    <option value="3">3.er semestre</option>
+                    <option value="5">5.º semestre</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label>Matrícula:</label>
+                <input type="text" id="matricula"
+                       placeholder="Se genera automáticamente"
+                       disabled>
+            </div>
+
+            <button type="submit">REGISTRAR ALUMNO</button>
+
+        </form>
+    </section>
+
+    <section class="registros">
+        <h2>Alumnos registrados</h2>
+
+        <div class="contador">
+            Total de alumnos: <span id="total">0</span>
+        </div>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Matrícula</th>
+                        <th>Nombre</th>
+                        <th>Apellido paterno</th>
+                        <th>Apellido materno</th>
+                        <th>Género</th>
+                        <th>CURP</th>
+                        <th>Semestre</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaAlumnos"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Sistema de Registro Escolar | Preparatoria</p>
+</footer>
+
+<script src="scrip.js"></script>
+</body>
+</html>
