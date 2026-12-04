@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administración de Maestros</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #1e293b;
+  padding: 30px;
+}
+
+.contenedor {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 20px #1e293b0b;
+  border: 1px solid #e2e8f0;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.estadistica {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.estadistica p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.estadistica h2 {
+  color: #244eb5;
+  font-size: 28px;
+}
+
+.controles {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+input, select {
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+}
+
+#busqueda {
+  flex: 1;
+  min-width: 220px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btn-azul {
+  background: #3158c9;
+  color: white;
+}
+
+.btn-azul:hover {
+  background: #2445a5;
+}
+
+.btn-rojo {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-gris {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 950px;
+}
+
+thead {
+  background: #f1f5f9;
+}
+
+th {
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  text-align: left;
+  padding: 15px 12px;
+}
+
+td {
+  border-top: 1px solid #e9eef5;
+  padding: 15px 12px;
+  font-size: 13px;
+}
+
+tbody tr:hover {
+  background: #f8faff;
+}
+
+.nombre {
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.matricula {
+  color: #3158c9;
+  font-weight: bold;
+}
+
+.estado {
+  display: inline-block;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.acciones {
+  display: flex;
+  gap: 7px;
+}
+
+.sin-datos {
+  text-align: center;
+  padding: 35px;
+  color: #64748b;
+}
+
+.pie-tabla {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+#mensaje {
+  display: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 13px;
+}
+
+dialog {
+  width: min(480px, calc(100% - 30px));
+  margin: auto;
+  border: none;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 20px 60px #0003;
+}
+
+dialog::backdrop {
+  background: #0f172a99;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin: 20px 0;
+}
+
+.formulario label {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.formulario input {
+  width: 100%;
+  min-width: 0;
+}
+
+.completo {
+  grid-column: 1 / -1;
+}
+
+.botones-modal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 650px) {
+  body { padding: 15px; }
+  .estadisticas { grid-template-columns: 1fr; }
+  h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+  <header class="encabezado">
+    <div>
+      <h1>Maestros registrados</h1>
+      <p class="subtitulo">
+        Administración y control del personal docente
+      </p>
+    </div>
+    <button class="btn-azul" onclick="abrirNuevo()">
+      + Agregar maestro
+    </button>
+  </header>
+
+  <section class="estadisticas">
+    <div class="estadistica">
+      <p>Total de maestros</p>
+      <h2 id="total">0</h2>
+    </div>
+    <div class="estadistica">
+      <p>Resultados encontrados</p>
+      <h2 id="resultados">0</h2>
+    </div>
+    <div class="estadistica">
+      <p>Cuentas registradas</p>
+      <h2 id="cuentas">0</h2>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Directorio de personal docente</h3>
+
+    <div class="controles">
+      <input
+        type="search"
+        id="busqueda"
+        placeholder="Buscar por nombre, matrícula, CURP..."
+        aria-label="Buscar maestros"
+      >
+
+      <select id="filtro">
+        <option value="todos">Todos los maestros</option>
+        <option value="activo">Activos</option>
+        <option value="inactivo">Inactivos</option>
+      </select>
+
+      <button class="btn-gris" onclick="exportarCSV()">
+        Exportar CSV
+      </button>
+    </div>
+
+    <div id="mensaje" role="status"></div>
+
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th>Matrícula</th>
+            <th>Maestro</th>
+            <th>No. empleado</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Usuario</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody id="cuerpo-tabla"></tbody>
+      </table>
+    </div>
+
+    <div class="pie-tabla">
+      <span id="contador">0 registros</span>
+      <button class="btn-gris" onclick="restaurarEjemplos()">
+        Cargar datos de ejemplo
+      </button>
+    </div>
+  </section>
+</div>
+
+<dialog id="modal">
+  <h2 id="titulo-modal">Agregar maestro</h2>
+
+  <form id="formulario">
+    <div class="formulario">
+      <label>
+        Matrícula *
+        <input name="matricula" required maxlength="30">
+      </label>
+
+      <label>
+        Número de empleado *
+        <input name="empleado" required maxlength="30">
+      </label>
+
+      <label>
+        Nombre(s) *
+        <input name="nombre" required maxlength="80">
+      </label>
+
+      <label>
+        Apellido paterno *
+        <input name="paterno" required maxlength="60">
+      </label>
+
+      <label>
+        Apellido materno
+        <input name="materno" maxlength="60">
+      </label>
+
+      <label>
+        CURP
+        <input name="curp" maxlength="18">
+      </label>
+
+      <label class="completo">
+        Correo electrónico *
+        <input name="correo" type="email" required maxlength="120">
+      </label>
+
+      <label>
+        Teléfono
+        <input name="telefono" type="tel" maxlength="20">
+      </label>
+
+      <label>
+        Usuario *
+        <input name="usuario" required maxlength="60">
+      </label>
+
+      <label class="completo">
+        Estado
+        <select name="estado">
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="subtitulo" style="margin-bottom:16px">
+      La contraseña no se muestra ni se exporta en esta tabla.
+      La gestión segura de contraseñas debe realizarse en el servidor.
+    </p>
+
+    <div class="botones-modal">
+      <button type="button" class="btn-gris"
+        onclick="cerrarModal()">Cancelar</button>
+      <button type="submit" class="btn-azul">
+        Guardar maestro
+      </button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const CLAVE = "directorio_maestros_demo_v1";
+let maestros = [];
+let editando = null;
+
+const $ = id => document.getElementById(id);
+
+function leerDatos() {
+  // Solo para demostración local; no es una base de datos.
+  try {
+    maestros = JSON.parse(localStorage.getItem(CLAVE) || "[]");
+    if (!Array.isArray(maestros)) maestros = [];
+  } catch {
+    maestros = [];
+  }
+}
+
+function guardarDatos() {
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify(maestros));
+    return true;
+  } catch {
+    avisar("No se pudieron guardar los datos en este navegador.", true);
+    return false;
+  }
+}
+
+function escapar(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function nombreCompleto(m) {
+  return [m.nombre, m.paterno, m.materno]
+    .filter(Boolean).join(" ");
+}
+
+function renderizar() {
+  const consulta = $("busqueda").value.trim().toLowerCase();
+  const estado = $("filtro").value;
+
+  const filtrados = maestros.filter(m => {
+    const texto = [
+      m.matricula, m.empleado, m.nombre, m.paterno,
+      m.materno, m.correo, m.telefono, m.usuario, m.curp
+    ].join(" ").toLowerCase();
+
+    return texto.includes(consulta) &&
+      (estado === "todos" || m.estado === estado);
+  });
+
+  $("cuerpo-tabla").innerHTML = filtrados.map(m => `
+    <tr>
+      <td class="matricula">${escapar(m.matricula)}</td>
+      <td class="nombre">${escapar(nombreCompleto(m))}</td>
+      <td>${escapar(m.empleado)}</td>
+      <td>${escapar(m.correo)}</td>
+      <td>${escapar(m.telefono)}</td>
+      <td>${escapar(m.usuario)}</td>
+      <td>
+        <span class="estado" style="${
+          m.estado === "activo"
+            ? ""
+            : "background:#fee2e2;color:#991b1b"
+        }">
+          ${m.estado === "activo" ? "Activo" : "Inactivo"}
+        </span>
+      </td>
+      <td>
+        <div class="acciones">
+          <button class="btn-gris"
+            onclick="editarMaestro('${m.id}')">Editar</button>
+          <button class="btn-rojo"
+            onclick="eliminarMaestro('${m.id}')">Eliminar</button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+
+  if (!filtrados.length) {
+    $("cuerpo-tabla").innerHTML = `
+      <tr><td colspan="8" class="sin-datos">
+        No se encontraron maestros.
+      </td></tr>`;
+  }
+
+  $("total").textContent = maestros.length;
+  $("resultados").textContent = filtrados.length;
+  $("cuentas").textContent = maestros.length;
+  $("contador").textContent =
+    `${filtrados.length} de ${maestros.length} registros`;
+}
+
+function avisar(texto, error = false) {
+  $("mensaje").textContent = texto;
+  $("mensaje").style.display = "block";
+  $("mensaje").style.background = error ? "#fee2e2" : "#dcfce7";
+  $("mensaje").style.color = error ? "#991b1b" : "#166534";
+}
+
+function abrirNuevo() {
+  editando = null;
+  $("formulario").reset();
+  $("titulo-modal").textContent = "Agregar maestro";
+  $("modal").showModal();
+}
+
+function cerrarModal() {
+  $("modal").close();
+}
+
+function editarMaestro(id) {
+  const m = maestros.find(x => x.id === id);
+  if (!m) return;
+
+  editando = id;
+  const f = $("formulario");
+
+  for (const campo of [
+    "matricula", "empleado", "nombre", "paterno",
+    "materno", "curp", "correo", "telefono", "usuario", "estado"
+  ]) {
+    f.elements[campo].value = m[campo] || "";
+  }
+
+  $("titulo-modal").textContent = "Editar maestro";
+  $("modal").showModal();
+}
+
+$("formulario").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const f = e.currentTarget;
+  const m = Object.fromEntries(new FormData(f).entries());
+
+  m.matricula = m.matricula.trim();
+  m.empleado = m.empleado.trim();
+  m.usuario = m.usuario.trim();
+  m.correo = m.correo.trim();
+
+  if (m.curp && !/^[a-zA-Z0-9]{18}$/.test(m.curp.trim())) {
+    avisar("La CURP debe contener exactamente 18 letras o números.", true);
+    return;
+  }
+
+  m.curp = (m.curp || "").trim().toUpperCase();
+
+  const duplicado = maestros.some(x =>
+    x.id !== editando && (
+      x.matricula.toLowerCase() === m.matricula.toLowerCase() ||
+      x.empleado.toLowerCase() === m.empleado.toLowerCase() ||
+      x.usuario.toLowerCase() === m.usuario.toLowerCase() ||
+      (m.curp && x.curp && x.curp === m.curp)
+    )
+  );
+
+  if (duplicado) {
+    avisar("La matrícula, empleado, usuario o CURP ya existe.", true);
+    return;
+  }
+
+  if (editando) {
+    const indice = maestros.findIndex(x => x.id === editando);
+    if (indice < 0) return;
+    maestros[indice] = { ...maestros[indice], ...m };
+  } else {
+    maestros.push({
+      ...m,
+      id: crypto.randomUUID()
+    });
+  }
+
+  if (!guardarDatos()) return;
+
+  cerrarModal();
+  renderizar();
+  avisar(editando
+    ? "Maestro actualizado correctamente."
+    : "Maestro registrado correctamente.");
+  editando = null;
+});
+
+function eliminarMaestro(id) {
+  const maestro = maestros.find(m => m.id === id);
+  if (!maestro) return;
+
+  if (!confirm(`¿Deseas eliminar a ${nombreCompleto(maestro)}?`)) {
+    return;
+  }
+
+  const anterior = maestros;
+  maestros = maestros.filter(m => m.id !== id);
+
+  if (!guardarDatos()) {
+    maestros = anterior;
+    return;
+  }
+
+  renderizar();
+  avisar("Registro eliminado.");
+}
+
+function exportarCSV() {
+  const encabezados = [
+    "Matricula", "Nombre", "Empleado", "Correo",
+    "Telefono", "Usuario", "Estado"
+  ];
+
+  const filas = maestros.map(m => [
+    m.matricula, nombreCompleto(m), m.empleado,
+    m.correo, m.telefono, m.usuario, m.estado
+  ]);
+
+  const csv = [encabezados, ...filas]
+    .map(fila => fila.map(v => {
+      // Evitar fórmulas ejecutables en hojas de cálculo.
+      let valor = String(v ?? "");
+      if (/^[\s]*[=+\-@\t\r]/.test(valor)) valor = "'" + valor;
+      return '"' + valor.replace(/"/g, '""') + '"';
+    }).join(";"))
+    .join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "directorio_maestros.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function restaurarEjemplos() {
+  if (!confirm("Se agregarán dos maestros ficticios. ¿Continuar?")) return;
+
+  const ejemplos = [
+    {
+      matricula: "MAT-2026-001",
+      empleado: "EMP-001",
+      nombre: "María",
+      paterno: "García",
+      materno: "López",
+      curp: "",
+      correo: "maria.ejemplo@example.com",
+      telefono: "8990000001",
+      usuario: "maria.garcia",
+      estado: "activo"
+    },
+    {
+      matricula: "MAT-2026-002",
+      empleado: "EMP-002",
+      nombre: "Carlos",
+      paterno: "Hernández",
+      materno: "Ruiz",
+      curp: "",
+      correo: "carlos.ejemplo@example.com",
+      telefono: "8990000002",
+      usuario: "carlos.hernandez",
+      estado: "activo"
+    }
+  ];
+
+  ejemplos.forEach(e => {
+    if (!maestros.some(m => m.matricula === e.matricula)) {
+      maestros.push({ ...e, id: crypto.randomUUID() });
+    }
+  });
+
+  if (!guardarDatos()) return;
+  renderizar();
+  avisar("Se agregaron los datos de ejemplo.");
+}
+
+$("busqueda").addEventListener("input", renderizar);
+$("filtro").addEventListener("change", renderizar);
+
+leerDatos();
+renderizar();
+</script>
+</body>
+</html>
