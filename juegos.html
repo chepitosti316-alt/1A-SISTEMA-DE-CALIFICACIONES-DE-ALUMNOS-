@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Mini Juegos</title>
+<link rel="stylesheet" href="juegos.css">
+</head>
+<body>
+<h1>🎮 4 JUEGOS PARA ENTRETENER 😝</h1>
+
+<div class="juego">
+  <h2>1) Gato</h2>
+  <div class="tablero" id="tablero"></div>
+  <p id="estadoGato">Turno: X</p>
+  <button onclick="reiniciarGato()">Reiniciar</button>
+</div>
+
+<div class="juego">
+  <h2>2) Atrapa el punto</h2>
+  <p>Puntos: <span id="pts">0</span></p>
+  <div id="areaClick"><div id="punto" onclick="sumar()"></div></div>
+  <button onclick="iniciarClick()">Iniciar</button>
+</div>
+
+<div class="juego">
+  <h2>3) Dino Salto</h2>
+  <canvas id="dino" width="300" height="150"></canvas>
+  <p>Puntos: <span id="ptsDino">0</span></p>
+  <p style="font-size:12px">Toca el juego para saltar</p>
+     <button onclick="iniciarDino()">Jugar</button>
+</div>
+
+<div class="juego">
+  <h2>4) Memoria Cartas</h2>
+  <div class="mem-grid" id="memoria"></div>
+  <p id="estadoMem">Encuentra los pares</p>
+  <button onclick="iniciarMem()">Reiniciar</button>
+</div>
+
+<script src="juegos.js"></script>
+</body>
+</html>
