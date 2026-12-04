@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control de Conducta BETR</title>
+
+<link rel="stylesheet" href="diseño.css">
+
+</head>
+
+<body>
+<div class="contenedor">
+
+<header class="cabecera">
+    <div class="marca">
+        <div class="marca-icono" aria-hidden="true">📋</div>
+        <div>
+            <h1>Control de Conducta BETR</h1>
+            <p class="subtitulo">Panel de gestión escolar · Grupos, conducta y asistencia</p>
+        </div>
+    </div>
+</header>
+
+<div class="panel">
+    <button class="btn-principal" onclick="agregarGrupo()">➕ Nuevo grupo</button>
+    <button class="btn-principal" onclick="agregarAlumno()">➕ Nuevo alumno</button>
+    <button onclick="location.href='asistencias_escolares (1).html'">
+            Control de asistencias
+        </button>
+    <button class="boton-ayuda" onclick="abrirAyuda()" aria-haspopup="dialog" aria-controls="ventanaAyuda">❔ Ayuda</button>
+</div>
+
+<section class="asistencias-panel" id="panelAsistencias" aria-labelledby="tituloAsistencias">
+    <div class="asistencias-top">
+        <div>
+            <h2 id="tituloAsistencias">✓ Registro de asistencias</h2>
+            <p class="subtitulo">Marca la asistencia de cada alumno para la fecha seleccionada.</p>
+        </div>
+        <button class="btn-secundario" onclick="alternarAsistencias()">Cerrar asistencias ✕</button>
+    </div>
+    <div class="asistencias-controles">
+        <div class="campo-fecha">
+            <label for="fechaAsistencia">Fecha de registro</label>
+            <input type="date" id="fechaAsistencia" onchange="mostrarAsistencias()">
+        </div>
+        <button class="boton-asistencias" onclick="marcarTodos('Presente')">Todos presentes</button>
+        <button class="btn-secundario" onclick="marcarTodos('Sin registrar')">Limpiar registro</button>
+    </div>
+    <div class="resumen-asistencia" id="resumenAsistencia"></div>
+    <div class="tabla-contenedor">
+        <table>
+            <thead><tr><th>No.</th><th>Nombre del alumno</th><th>Estado de asistencia</th></tr></thead>
+            <tbody id="listaAsistencias"></tbody>
+        </table>
+    </div>
+    <p class="nota">Los registros de asistencia se guardan en este navegador y por grupo y fecha.</p>
+</section>
+
+<div class="selector-grupos" id="selectorGrupos"></div>
+
+<div class="configuracion">
+    <button class="btn-principal" onclick="editarGrupo()">✏️ Editar nombre y color</button>
+    <button class="btn-secundario" onclick="editarListaAlumnos()">👥 Editar alumnos</button>
+    <button class="btn-secundario" onclick="eliminarGrupo()">🗑️ Eliminar grupo</button>
+</div>
+
+<h2 id="tituloGrupo"></h2>
+<div class="resumen" id="resumen"></div>
+
+<div class="tabla-contenedor">
+<table>
+<thead>
+<tr>
+    <th>No.</th>
+    <th>Nombre del alumno</th>
+    <th>Conducta</th>
+    <th>Comentario</th>
+    <th>Acciones</th>
+</tr>
+</thead>
+<tbody id="listaAlumnos"></tbody>
+</table>
+</div>
+
+<p class="nota pie-nota">💾 Los cambios se guardan automáticamente en este navegador.</p>
+</div>
+
+<div class="ayuda-fondo" id="ventanaAyuda" role="dialog" aria-modal="true" aria-labelledby="tituloAyuda" onclick="cerrarAyudaSiFondo(event)">
+    <section class="ayuda-ventana">
+        <div class="ayuda-cabecera">
+            <h2 id="tituloAyuda">❔ Ayuda del programa</h2>
+            <button class="ayuda-cerrar" onclick="cerrarAyuda()" aria-label="Cerrar ayuda">✖</button>
+        </div>
+        <p>Guía rápida para realizar las tareas más comunes en el Control de Conducta Escolar.</p>
+        <ol>
+            <li><strong>Crear un grupo:</strong> pulsa <em>Nuevo grupo</em>, escribe el nombre y elige un color hexadecimal, por ejemplo <code>#2457a7</code>.</li>
+            <li><strong>Agregar un alumno:</strong> selecciona el grupo correcto y pulsa <em>Nuevo alumno</em>. Escribe su nombre.</li>
+            <li><strong>Registrar conducta:</strong> en la tabla, abre la lista de la columna <em>Conducta</em> y elige Buena, Mala o Sin registrar.</li>
+            <li><strong>Agregar comentarios:</strong> escribe una observación en el campo de comentario del alumno. Se guarda automáticamente.</li>
+            <li><strong>Editar un alumno:</strong> pulsa el botón ✏️ de su fila para cambiar su nombre. También puedes usar <em>Editar alumnos</em> para elegirlo por número.</li>
+            <li><strong>Eliminar un alumno:</strong> pulsa 🗑️ en su fila y confirma solo si estás seguro.</li>
+            <li><strong>Cambiar nombre o color del grupo:</strong> selecciona el grupo y pulsa <em>Editar nombre y color</em>.</li>
+            <li><strong>Eliminar un grupo:</strong> selecciónalo y pulsa <em>Eliminar grupo</em>. Esta acción elimina también sus alumnos y registros.</li>
+            <li><strong>Entender el resumen:</strong> muestra cuántos alumnos hay, cuántos tienen conducta Buena o Mala y cuántos siguen Sin registrar.</li>
+            <li><strong>Guardar los datos:</strong> el programa los guarda en el almacenamiento local de este navegador. No borres los datos del navegador si necesitas conservarlos; considera hacer una copia de seguridad antes de cambiar de equipo.</li>
+        </ol>
+        <p class="nota"><strong>Importante:</strong> esta versión no envía correos ni sincroniza los registros con otros dispositivos.</p>
+        <div style="text-align:right; margin-top:18px">
+            <button class="btn-principal" onclick="cerrarAyuda()">Entendido</button>
+        </div>
+    </section>
+</div>
+
+<script src="funcionalidad.js"></script>
+</body>
+</html>
