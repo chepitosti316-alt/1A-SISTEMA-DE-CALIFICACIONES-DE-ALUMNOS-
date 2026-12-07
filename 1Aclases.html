@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Clases | BETR</title>
+    <link rel="stylesheet" href="1Aclases.css">
+    <script src="js/1Aclases.js" defer></script>
+</head>
+<body>
+
+    <header class="encabezado">
+        <div>
+            <h1>BETR</h1>
+            <p>Bachillerato Estatal Tecnológico de Reynosa</p>
+        </div>
+        <a href="principal.php" class="btn-regresar">Menú principal</a>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="portada">
+            <span class="etiqueta">SISTEMA ESCOLAR</span>
+            <h2>Gestión de clases</h2>
+            <p>Administra materias, grupos, docentes y horarios escolares.</p>
+        </section>
+
+        <section class="resumen">
+            <article class="tarjeta">
+                <p>Clases registradas</p>
+                <h3 id="totalClases">0</h3>
+            </article>
+
+            <article class="tarjeta">
+                <p>Grupos registrados</p>
+                <h3 id="totalGrupos">0</h3>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2 id="tituloFormulario">Registrar clase</h2>
+            <p class="descripcion">Completa los datos de la clase.</p>
+
+            <form id="formularioClases">
+                <input type="hidden" id="idClase">
+
+                <div class="formulario-grid">
+                    <div class="campo">
+                        <label for="materia">Materia</label>
+                        <input type="text" id="materia"
+                               placeholder="Ej. Matemáticas" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="grupo">Grupo</label>
+                        <input type="text" id="grupo"
+                               placeholder="Ej. 2A" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="docente">Docente</label>
+                        <input type="text" id="docente"
+                               placeholder="Nombre del docente" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dia">Día</label>
+                        <select id="dia" required>
+                            <option value="">Selecciona un día</option>
+                            <option value="Lunes">Lunes</option>
+                            <option value="Martes">Martes</option>
+                            <option value="Miércoles">Miércoles</option>
+                            <option value="Jueves">Jueves</option>
+                            <option value="Viernes">Viernes</option>
+                            <option value="Sábado">Sábado</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="horaInicio">Hora de inicio</label>
+                        <input type="time" id="horaInicio" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="horaFinalizacion">Hora de finalización</label>
+                        <input type="time" id="horaFinalizacion" required>
+                    </div>
+                </div>
+
+                <div class="acciones">
+                    <button type="submit" id="btnGuardar" class="btn-principal">
+                        Guardar clase
+                    </button>
+
+                    <button type="button" id="btnCancelar"
+                            class="btn-secundario" hidden>
+                        Cancelar edición
+                    </button>
+                </div>
+            </form>
+
+            <p id="mensajeEstado" class="mensaje" role="status"></p>
+        </section>
+
+        <section class="panel">
+            <div class="encabezado-tabla">
+                <div>
+                    <h2>Clases registradas</h2>
+                    <p class="descripcion">Consulta y administra los registros.</p>
+                </div>
+
+                <input type="search" id="buscarClase"
+                       placeholder="Buscar clase...">
+            </div>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Materia</th>
+                            <th>Grupo</th>
+                            <th>Docente</th>
+                            <th>Día</th>
+                            <th>Hora de inicio</th>
+                            <th>Hora de finalización</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaClases">
+                        <tr>
+                            <td colspan="7" class="vacio">
+                                No hay clases registradas.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>BETR · Sistema de gestión escolar</p>
+    </footer>
+
+</body>
+</html>
+
