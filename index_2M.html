@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calificaciones · BET Reynosa</title>
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="estilos_2M.css">
+</head>
+<body>
+
+  <!-- Encabezado visible en pantalla -->
+  <header class="encabezado">
+    <img src="img/logo.png" alt="Logo del Bachillerato Estatal Tecnológico de Reynosa">
+    <strong>Sistema de Calificaciones</strong>
+  </header>
+
+  <!-- Encabezado que solo aparece al imprimir / guardar PDF -->
+  <div id="encabezadoImpresion">
+    <div class="marca">
+      <img src="img/logo.png" alt="Logo">
+      <strong>Bachillerato Estatal Tecnológico de Reynosa</strong>
+    </div>
+    <span id="datosImpresion"></span>
+  </div>
+
+  <!-- SECCIÓN 1: Calificaciones -->
+  <section id="calificaciones" class="seccion">
+    <h1>Calificaciones</h1>
+    <select id="selectGrupo"></select>
+    <div class="acciones">
+      <button class="boton btnPdf">Descargar PDF</button>
+      <button class="boton secundario btnExcelGrupo" data-select="selectGrupo">Descargar Excel</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Alumno</th><th>Tareas</th><th>Examen</th>
+          <th>Proyecto</th><th>Particip.</th><th>Final</th>
+        </tr>
+      </thead>
+      <tbody id="tablaAlumnos"></tbody>
+    </table>
+  </section>
+
+  <!-- SECCIÓN 2: Reporte de grupo -->
+  <section id="reporteGrupo" class="seccion oculta">
+    <h1>Reporte de grupo</h1>
+    <select id="grupoReporte"></select>
+    <div class="acciones">
+      <button class="boton btnPdf">Descargar PDF</button>
+      <button class="boton secundario btnExcelGrupo" data-select="grupoReporte">Descargar Excel</button>
+    </div>
+    <div id="resultadoGrupo"></div>
+  </section>
+
+  <!-- SECCIÓN 3: Reporte de alumno -->
+  <section id="reporteAlumno" class="seccion oculta">
+    <h1>Reporte de alumno</h1>
+    <select id="grupoAlumno"></select>
+    <select id="selectAlumno"></select>
+    <div class="acciones">
+      <button class="boton btnPdf">Descargar PDF</button>
+      <button class="boton secundario btnExcelAlumno">Descargar Excel</button>
+    </div>
+    <div id="resultadoAlumno"></div>
+  </section>
+
+  <!-- MENÚ INFERIOR -->
+  <nav>
+    <button data-seccion="calificaciones" class="activo">Calificaciones</button>
+    <button data-seccion="reporteGrupo">Reporte de grupo</button>
+    <button data-seccion="reporteAlumno">Reporte de alumno</button>
+  </nav>
+
+  <!-- Librería para crear archivos Excel con diseño (necesita internet) -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="app_2L.js"></script>
+</body>
+</html>
