@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herramientas para el Docente</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#2E000A,#5E1730,#1A0015);
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    font-size:3rem;
+    color:#FFDAB9;
+    text-shadow:3px 3px 10px black;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+.banner{
+    text-align:center;
+    margin:20px;
+}
+
+.banner img{
+    width:95%;
+    max-height:300px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0px 5px 15px rgba(0,0,0,.5);
+}
+
+.seccion{
+    text-align:center;
+    margin-top:40px;
+    color:#FFDAB9;
+    font-size:2rem;
+}
+
+.apps{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:30px;
+}
+
+.card{
+    width:220px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(8px);
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    transition:.4s;
+    box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(255,255,255,.3);
+}
+
+.card img{
+    width:100px;
+    height:100px;
+    margin-bottom:15px;
+}
+
+.card a{
+    color:white;
+    text-decoration:none;
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.card p{
+    margin-top:10px;
+    color:#ddd;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:rgba(0,0,0,.25);
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Herramientas para el Docente</h1>
+</header>
+
+<div class="banner">
+    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1200" alt="Educación">
+</div>
+
+<h2 class="seccion">Herramientas Generales</h2>
+
+<div class="apps">
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3029/3029331.png">
+        <a href="https://calculator-1.com/" >
+            Calculadora
+        </a>
+        <p>Operaciones matemáticas rápidas</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2972/2972531.png">
+        <a href="cronometro.html" >
+            Cronómetro
+        </a>
+        <p>Control del tiempo de actividades</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2436/2436874.png">
+        <a href="https://sessionorbit.com/es/free-whiteboard" >
+            Pizarra Digital
+        </a>
+        <p>Explica y dibuja en línea</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png">
+        <a href="#">
+            Selección de Alumnos
+        </a>
+        <p>Elige estudiantes al azar</p>
+    </div>
+
+</div>
+
+<h2 class="seccion">Recursos Académicos</h2>
+
+<div class="apps">
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3898/3898082.png">
+        <a href="https://www.canva.com/es_mx/pizarra-digital/mapas-mentales/" >
+            Mapa Mental
+        </a>
+        <p>Organiza ideas visualmente</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png">
+        <a href="https://www.ilovepdf.com/es" >
+            I Love PDF
+        </a>
+        <p>Herramientas para PDF</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/9068/9068756.png">
+        <a href="https://transcriptx.ai/es/" >
+            Transcripción
+        </a>
+        <p>Convierte video en texto</p>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2784/2784487.png">
+        <a href="https://www.geogebra.org/classic?lang=es" >
+            GeoGebra
+        </a>
+        <p>Plano cartesiano interactivo</p>
+    </div>
+
+</div>
+
+<h2 class="seccion">Matemáticas</h2>
+
+<div class="apps">
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png">
+        <a href="https://www.calculadora-derivadas.org/" >
+            Derivadas
+        </a>
+        <p>Ayuda para cálculo diferencial</p>
+    </div>
+
+</div>
+
+<h2 class="seccion">Química</h2>
+
+<div class="apps">
+
+    <div class="card">
+        
+        <a href="https://ptable.com/?lang=es#Propiedades" >
+            Tabla Periódica
+        </a>
+        <p>Elementos químicos interactivos</p>
+    </div>
+
+</div>
+
+<h2 class="seccion">Física</h2>
+
+<div class="apps">
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2941/2941552.png">
+        <a href="https://phet.colorado.edu/es/simulations/filter?subjects=physics&type=html" >
+            Simuladores PhET
+        </a>
+        <p>Experimentos interactivos</p>
+    </div>
+
+</div>
+</body>
+</html>
