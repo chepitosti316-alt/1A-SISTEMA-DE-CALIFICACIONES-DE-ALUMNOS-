@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de maestros</title>
+
+    <link rel="stylesheet" href="estilo.css?v=6">
+
+    <script src="acciones.js" defer></script>
+</head>
+
+<body>
+
+<div class="contenedor tabla-pagina">
+
+    <!-- ENCABEZADO -->
+
+    <header class="encabezado">
+
+        <div class="recuadro-logo">
+
+            <img src="betr.jfif"
+                 alt="Logo institucional"
+                 class="logo">
+
+        </div>
+
+        <div class="texto-encabezado">
+
+            <h1>Gestión de maestros</h1>
+
+            <p>Personal docente registrado</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- MENSAJES -->
+
+    <?php if ($registrado): ?>
+        <p class="exito">
+            ✓ Maestro registrado correctamente.
+        </p>
+    <?php endif; ?>
+
+    <?php if ($editado): ?>
+        <p class="exito">
+            ✓ Maestro actualizado correctamente.
+        </p>
+    <?php endif; ?>
+
+    <?php if ($borrado): ?>
+        <p class="exito">
+            ✓ Maestro eliminado correctamente.
+        </p>
+    <?php endif; ?>
+
+    <?php if ($error): ?>
+        <p class="error">
+            No se pudo completar la operación solicitada.
+        </p>
+    <?php endif; ?>
+
+
+    <!-- ESTADÍSTICAS -->
+
+    <h2 class="titulo-seccion">Resumen general</h2>
+
+    <div class="estadisticas">
+
+        <div class="estadistica">
+
+            <span class="icono">👨‍🏫</span>
+
+            <h3>Total de maestros</h3>
+
+            <p><?= $totalMaestros ?></p>
+
+        </div>
+
+
+        <div class="estadistica">
+
+            <span class="icono">📚</span>
+
+            <h3>Especialidades</h3>
+
+            <p><?= $totalEspecialidades ?></p>
+
+        </div>
+
+
+        <div class="estadistica">
+
+            <span class="icono">📋</span>
+
+            <h3>Registros visibles</h3>
+
+            <p id="totalVisible"><?= $totalMaestros ?></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERRAMIENTAS -->
+
+    <h2 class="titulo-seccion">Administración de maestros</h2>
+
+    <div class="herramientas">
+
+        <input
+            type="search"
+            id="buscarMaestro"
+            placeholder="🔍 Buscar nombre, apellido, correo o especialidad..."
+            aria-label="Buscar maestros"
+        >
+
+        <button type="button"
+                class="boton"
+                onclick="window.print()">
+
+            🖨 Imprimir
+
+        </button>
+
+        <a href="exportar.php" class="boton">
+
+            📥 Exportar Excel
+
+        </a>
+
+    </div>
+
+
+    <!-- TABLA -->
+
+    <div class="tabla-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Nombre</th>
+
+                    <th>Apellido</th>
+
+                    <th>Correo</th>
+
+                    <th>Teléfono</th>
+
+                    <th>Especialidad</th>
+
+                    <th class="columna-acciones">Acciones</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <?php if (count($maestros) > 0): ?>
+
+                    <?php foreach ($maestros as $maestro): ?>
+
+                        <tr class="registro-maestro">
+
+                            <td>
+                                <?= limpiar($maestro["id"]) ?>
+                            </td>
+
+                            <td>
+                                <?= limpiar($maestro["nombre"]) ?>
+                            </td>
+
+                            <td>
+                                <?= limpiar($maestro["apellido"]) ?>
+                            </td>
+
+                            <td>
+                                <?= limpiar($maestro["correo"]) ?>
+                            </td>
+
+                            <td>
+                                <?= limpiar($maestro["telefono"]) ?>
+                            </td>
+
+                            <td>
+                                <span class="especialidad">
+                                    <?= limpiar($maestro["especialidad"]) ?>
+                                </span>
+                            </td>
+
+                            <td class="acciones">
+
+                                <a
+                                    href="editar.php?id=<?= (int)$maestro["id"] ?>"
+                                    class="boton pequeno"
+                                >
+                                    ✏ Editar
+                                </a>
+
+
+                                <form
+                                    action="eliminar.php"
+                                    method="POST"
+                                    class="form-eliminar"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="id"
+                                        value="<?= (int)$maestro["id"] ?>"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="boton pequeno peligro"
+                                    >
+                                        🗑 Borrar
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                <?php else: ?>
+
+                    <tr>
+
+                        <td colspan="7" class="centrado">
+
+                            No hay maestros registrados.
+
+                        </td>
+
+                    </tr>
+
+                <?php endif; ?>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <p id="sinResultados" class="error" hidden>
+
+        No se encontraron maestros con esa búsqueda.
+
+    </p>
+
+
+    <!-- BOTONES INFERIORES -->
+
+    <div class="botones-inferiores">
+
+        <a href="index.php" class="boton regresar">
+
+            ＋ Registrar nuevo maestro
+
+        </a>
+
+    </div>
+
+
+    <footer class="pie-pagina">
+
+        Sistema de Gestión de Personal Docente
+
+    </footer>
+
+</div>
+
+</body>
+</html>
