@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asistencias escolares</title>
+<!-- PARTE 1: DISEÑO (estructura HTML y estilos CSS) -->
+<style>
+:root{--navy:#5b1835;--blue:#8f244d;--bg:#f8f0f3;--line:#ead5df;--text:#382333}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.sidebar{background:linear-gradient(180deg,#641b3b,#3f1228);color:white;padding:24px 14px}.brand{font-size:22px;font-weight:700;margin:0 8px 8px}.sub{font-size:12px;color:#bdcce1;margin:0 8px 30px}.nav{display:block;width:100%;border:0;background:transparent;color:#dce7f7;text-align:left;padding:13px 14px;margin:5px 0;border-radius:9px;font-size:14px;cursor:pointer}.nav.active,.nav:hover{background:#9b315a;color:white}
+main{padding:26px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.top h1{margin:0;font-size:27px}.muted{color:#6c7d96;font-size:13px;margin-top:6px}.panel{background:#fffdfE;border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:16px;box-shadow:0 3px 12px #641b3b0c}.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#64748b;min-width:140px}.field input,.field select,.search{padding:10px 11px;border:1px solid #ccd8e8;border-radius:8px;background:white;color:var(--text);font:inherit;min-width:0}.field input[type=color]{height:39px;padding:4px}.btn{border:0;border-radius:8px;padding:10px 13px;cursor:pointer;font-weight:600;background:#e9eef7;color:#334765}.btn.primary{background:var(--blue);color:white}.btn.purple{background:#7050cf;color:white}.btn.danger{background:#fee2e2;color:#b91c1c}.btn:hover{filter:brightness(.97)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}.sectionhead h2{font-size:17px;margin:0}.groups{display:flex;gap:10px;flex-wrap:wrap}.group-card{border:1px solid var(--line);border-radius:9px;padding:12px 14px;min-width:145px;flex:1;max-width:260px;cursor:pointer;position:relative}.group-card.selected{outline:2px solid var(--blue)}.group-name{font-weight:700}.group-count{font-size:12px;color:#64748b;margin-top:7px}.group-tools{float:right;display:flex;gap:5px}.mini{border:0;background:transparent;cursor:pointer;font-size:15px;padding:2px}.legend{display:flex;gap:8px;flex-wrap:wrap}.pill{border-radius:7px;padding:8px 12px;font-size:12px;font-weight:700;display:inline-block;white-space:nowrap}.presente{background:#d1fae5;color:#047857;border:1px solid #a7f3d0}.ausente{background:#ffe0e3;color:#b91c1c;border:1px solid #fecdd3}.justificado{background:#fef0c7;color:#92400e;border:1px solid #fde68a}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:700px}th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{background:#f3f7fc;color:#334765;font-weight:700}tr:last-child td{border-bottom:0}.student{display:flex;align-items:center;gap:9px}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:bold;font-size:11px;flex-shrink:0}.status-btn{width:100%;border-radius:7px;padding:8px 9px;cursor:pointer;font-size:12px;font-weight:700;border:1px solid transparent}.status-btn.presente{background:#d1fae5;color:#047857;border-color:#a7f3d0}.status-btn.ausente{background:#ffe0e3;color:#b91c1c;border-color:#fecdd3}.status-btn.justificado{background:#fef0c7;color:#92400e;border-color:#fde68a}.status-btn:hover{filter:saturate(1.2)}.actions{white-space:nowrap}.empty{text-align:center;padding:30px;color:#718096}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.stat{background:#fff7fa;border:1px solid var(--line);border-radius:9px;padding:12px 16px;min-width:130px}.stat b{font-size:22px;display:block;margin-top:5px}.stat span{font-size:12px;color:#64748b}.note{font-size:12px;color:#64748b;line-height:1.5}.modal-back{position:fixed;inset:0;background:#10203c80;display:grid;place-items:center;padding:18px;z-index:5}.modal{background:white;border-radius:13px;padding:22px;width:min(420px,100%);box-shadow:0 15px 50px #0003}.modal h2{margin:0 0 16px;font-size:20px}.modal .field{margin-bottom:12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.search{width:min(280px,100%)}.chart-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr);gap:14px}.chart-box{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fffafd;min-width:0}.chart-box h3{font-size:14px;margin:0 0 10px}.chart-box canvas{width:100%;height:220px;display:block}.chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#5e5260}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.chart-total{font-size:12px;color:#756477;margin-top:8px}
+@media(max-width:900px){.chart-grid{grid-template-columns:1fr}}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{padding:13px}.brand{font-size:18px}.sub{margin-bottom:10px}.nav{display:inline-block;width:auto;padding:9px;font-size:12px;margin:2px}main{padding:14px}.top h1{font-size:23px}.panel{padding:12px}.group-card{min-width:130px}}
+</style>
+</head>
+<body>
+<!-- ESTRUCTURA VISUAL DE LA APLICACIÓN -->
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">☑ Asistencias</div><div class="sub">Control de asistencia escolar</div>
+  <button class="nav active" data-view="attendance">▦ &nbsp; Asistencias</button>
+  <p class="note" style="color:#bdcce1;margin:28px 8px 0">Los cambios se guardan automáticamente en este navegador.</p>
+</aside>
+<main>
+  <div class="top"><div><h1 id="pageTitle">Asistencias</h1><div class="muted">Registra y organiza la asistencia de tus alumnos.</div></div><div class="muted" id="todayLabel"></div></div>
+  <section id="attendanceView">
+    <div class="panel"><div class="toolbar">
+      <label class="field">Grupo<select id="groupSelect"></select></label>
+      <label class="field">Fecha<input type="date" id="dateInput"></label>
+      <div class="legend" style="align-self:end"><span class="pill presente">● Presente</span><span class="pill ausente">● Ausente</span><span class="pill justificado">● Justificado</span></div>
+      <button class="btn primary" id="addGroupBtn">＋ Agregar grupo</button><button class="btn purple" id="addStudentBtn">＋ Agregar alumno</button>
+         <button onclick="location.href='control_conducta_mejorado.html'">
+            Control de Conductas
+        </button>
+    </div></div>
+    <div class="panel"><div class="sectionhead"><h2>Grupos</h2><span class="muted">Selecciona un grupo para ver su lista</span></div><div class="groups" id="groupCards"></div></div>
+    <div class="panel">
+      <div class="sectionhead"><h2 id="tableTitle">Lista de alumnos</h2><input class="search" id="searchInput" placeholder="⌕  Buscar alumno..."></div>
+      <div class="stats" id="stats"></div>
+      <div class="panel" style="padding:14px;background:#fffafd">
+        <div class="sectionhead"><h2>Gráficas de asistencia</h2><span class="muted">Resumen del grupo y la fecha seleccionados</span></div>
+        <div class="chart-grid">
+          <div class="chart-box"><h3>Asistencias del grupo</h3><canvas id="attendanceChart" aria-label="Gráfica de barras de asistencia"></canvas><div class="chart-legend"><span><i class="legend-dot" style="background:#16a36a"></i>Presente</span><span><i class="legend-dot" style="background:#e04458"></i>Ausente</span><span><i class="legend-dot" style="background:#e6a11a"></i>Justificado</span></div></div>
+          <div class="chart-box"><h3>Porcentaje de asistencia</h3><canvas id="percentageChart" aria-label="Gráfica circular de asistencia"></canvas><div id="chartSummary" class="chart-total"></div></div>
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>#</th><th>Alumno</th><th>Estado de asistencia (clic para cambiar)</th><th>Acciones</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+      <p class="note">Haz clic en el estado para alternar entre <b>Presente → Ausente → Justificado</b>. La asistencia se registra por fecha.</p>
+    </div>
+  </section>
+  <section id="managementView" class="hidden"><div class="panel"><div class="sectionhead"><h2 id="managementTitle">Administración</h2><button class="btn primary" id="managementAdd">＋ Agregar</button></div><div id="managementContent"></div></div></section>
+</main></div>
+<div id="modalRoot"></div>
+<script src="funcionalidad.js"></script>
+<script src="botones.js"></script>
+</body></html>
