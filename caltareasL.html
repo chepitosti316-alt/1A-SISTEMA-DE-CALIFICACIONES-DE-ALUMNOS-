@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestor de Calificaciones</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    padding:25px;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+h1{
+    color:#1e293b;
+}
+
+.btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+.panel-rubrica{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    margin-bottom:20px;
+}
+
+.item-rubrica{
+    display:flex;
+    justify-content:space-between;
+    padding:10px;
+    margin:6px 0;
+    background:#f1f5f9;
+    border-radius:8px;
+}
+
+.panel-rubrica input,
+.panel-rubrica select{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:8px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.correcto{
+    color:#16a34a;
+    font-weight:bold;
+}
+
+.error{
+    color:#dc2626;
+    font-weight:bold;
+}
+
+.contenedor-tabla{
+    background:white;
+    border-radius:15px;
+    overflow:auto;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:1000px;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+.alumno{
+    text-align:left;
+    font-weight:bold;
+}
+
+.calificacion{
+    width:70px;
+    padding:8px;
+    text-align:center;
+    border:none;
+    border-radius:8px;
+}
+
+.final{
+    font-weight:bold;
+    font-size:18px;
+}
+
+#modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    width:350px;
+}
+
+.modal-content input,
+.modal-content select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Gestor de Calificaciones</h1>
+
+    <button class="btn" onclick="abrirModal()">
+        ➕ Nueva Tarea
+    </button>
+</header>
+
+<div class="panel-rubrica">
+
+    <h2>📋 Rúbrica</h2>
+
+    <div id="listaRubrica"></div>
+
+    <input
+    type="text"
+    id="nombreCategoria"
+    placeholder="Nombre de categoría">
+
+    <input
+    type="number"
+    id="porcentajeCategoria"
+    placeholder="Porcentaje">
+
+    <button
+    class="btn"
+    onclick="agregarCategoria()">
+        Agregar Categoría
+    </button>
+
+    <br><br>
+
+    <div id="totalRubrica"></div>
+
+</div>
+
+<div class="contenedor-tabla">
+
+<table>
+
+<thead>
+<tr id="encabezado">
+    <th>Alumno</th>
+    <th>Final</th>
+</tr>
+</thead>
+
+<tbody id="tbody"></tbody>
+
+</table>
+
+</div>
+
+<div id="modal">
+
+    <div class="modal-content">
+
+        <h3>Nueva tarea</h3>
+
+        <input
+        type="text"
+        id="nombreTarea"
+        placeholder="Nombre de tarea">
+
+        <select id="categoriaTarea"></select>
+
+        <button
+        class="btn"
+        onclick="agregarTarea()">
+            Agregar
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const alumnos = [
+    "Juan Pérez",
+    "María López",
+    "Pedro Gómez",
+    "Ana Martínez"
+];
+
+const tbody =
+document.getElementById(
+'tbody'
+);
+
+alumnos.forEach(nombre=>{
+
+    const fila =
+    document.createElement('tr');
+
+    fila.innerHTML = `
+    <td class="alumno">${nombre}</td>
+    <td class="final">0</td>
+    `;
+
+    tbody.appendChild(fila);
+
+});
+
+let rubrica = {};
+
+function renderRubrica(){
+
+    let html='';
+    let total=0;
+
+    for(let categoria in rubrica){
+
+        total += rubrica[categoria];
+
+        html += `
+        <div class="item-rubrica">
+            <span>${categoria}</span>
+            <span>${rubrica[categoria]}%</span>
+        </div>
+        `;
+    }
+
+    document.getElementById(
+    'listaRubrica'
+    ).innerHTML = html;
+
+    document.getElementById(
+    'totalRubrica'
+    ).innerHTML =
+    total === 100
+    ?
+    `<span class="correcto">
+        Total: ${total}% ✅
+    </span>`
+    :
+    `<span class="error">
+        Total: ${total}% ❌
+    </span>`;
+}
+
+function actualizarSelect(){
+
+    const select =
+    document.getElementById(
+    'categoriaTarea');
+
+    select.innerHTML='';
+
+    for(let categoria in rubrica){
+
+        select.innerHTML += `
+        <option value="${categoria}">
+        ${categoria}
+        </option>`;
+    }
+}
+
+function agregarCategoria(){
+
+    const nombre =
+    document.getElementById(
+    'nombreCategoria'
+    ).value.trim();
+
+    const porcentaje =
+    Number(
+    document.getElementById(
+    'porcentajeCategoria'
+    ).value
+    );
+
+    if(!nombre || porcentaje<=0){
+        alert("Datos inválidos");
+        return;
+    }
+
+    rubrica[nombre] =
+    porcentaje;
+
+    renderRubrica();
+    actualizarSelect();
+
+    document.getElementById(
+    'nombreCategoria'
+    ).value='';
+
+    document.getElementById(
+    'porcentajeCategoria'
+    ).value='';
+}
+
+function abrirModal(){
+
+    document.getElementById(
+    'modal'
+    ).style.display='flex';
+}
+
+window.onclick = function(e){
+
+    if(e.target.id === 'modal'){
+
+        document.getElementById(
+        'modal'
+        ).style.display='none';
+    }
+};
+
+function agregarTarea(){
+
+    const nombre =
+    document.getElementById(
+    'nombreTarea'
+    ).value.trim();
+
+    if(nombre === ''){
+        return;
+    }
+
+    const categoria =
+    document.getElementById(
+    'categoriaTarea'
+    ).value;
+
+    const th =
+    document.createElement('th');
+
+    th.textContent =
+    nombre;
+
+    th.dataset.categoria =
+    categoria;
+
+    document.getElementById(
+    'encabezado'
+    ).insertBefore(
+    th,
+    document.getElementById(
+    'encabezado'
+    ).lastElementChild
+    );
+
+    document
+    .querySelectorAll('#tbody tr')
+    .forEach(fila=>{
+
+        const td =
+        document.createElement(
+        'td');
+
+        const input =
+        document.createElement(
+        'input');
+
+        input.type='number';
+        input.min=0;
+        input.max=100;
+
+        input.className =
+        'calificacion';
+
+        input.dataset.categoria =
+        categoria;
+
+        input.addEventListener(
+        'input',
+        ()=>{
+            pintarNota(input);
+            actualizarFinal(fila);
+        });
+
+        td.appendChild(input);
+
+        fila.insertBefore(
+        td,
+        fila.lastElementChild
+        );
+    });
+
+    document.getElementById(
+    'modal'
+    ).style.display='none';
+
+    document.getElementById(
+    'nombreTarea'
+    ).value='';
+}
+
+function pintarNota(input){
+
+    const valor =
+    Number(input.value);
+
+    if(valor>=90){
+
+        input.style.background =
+        '#bbf7d0';
+
+    }else if(valor>=70){
+
+        input.style.background =
+        '#fde68a';
+
+    }else{
+
+        input.style.background =
+        '#fecaca';
+    }
+}
+
+function actualizarFinal(fila){
+
+    let categorias = {};
+
+    for(let cat in rubrica){
+
+        categorias[cat] = [];
+    }
+
+    fila.querySelectorAll(
+    '.calificacion'
+    ).forEach(input=>{
+
+        let categoria =
+        input.dataset.categoria;
+
+        if(input.value!==''){
+
+            categorias[categoria]
+            .push(
+            Number(input.value)
+            );
+        }
+
+    });
+
+    let final = 0;
+
+    for(let categoria in rubrica){
+
+        const lista =
+        categorias[categoria];
+
+        let promedio = 0;
+
+        if(lista.length){
+
+            promedio =
+            lista.reduce(
+            (a,b)=>a+b,0
+            ) / lista.length;
+        }
+
+        final +=
+        promedio *
+        (
+        rubrica[categoria]
+        /100
+        );
+    }
+
+    const celda =
+    fila.querySelector(
+    '.final'
+    );
+
+    celda.textContent =
+    final.toFixed(1);
+
+    if(final>=90){
+
+        celda.style.color =
+        '#16a34a';
+
+    }else if(final>=70){
+
+        celda.style.color =
+        '#ca8a04';
+
+    }else{
+
+        celda.style.color =
+        '#dc2626';
+    }
+}
+
+renderRubrica();
+actualizarSelect();
+
+</script>
+
+</body>
+</html>
